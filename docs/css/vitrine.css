@@ -338,10 +338,10 @@ footer {
     object-position: center;
 }
 
-/* Foto que já vem recortada em círculo (fundo branco nos cantos): amplia até
-   o círculo cobrir o cartão inteiro e os cantos brancos ficarem de fora. */
-.equipe-foto-container img.foto-circular {
-    transform: scale(1.45);
+/* Foto alta e estreita: mostra a parte de cima (o rosto desce no cartão,
+   onde o corte diagonal pega menos) e corta mais embaixo, no peito. */
+.equipe-foto-container img.foto-topo {
+    object-position: center top;
 }
 
 .no-photo {
