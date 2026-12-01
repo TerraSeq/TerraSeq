@@ -734,14 +734,17 @@
 
         // Nomes dos bancos do formulário que estão em português (os demais são nomes
         // científicos e valem nos dois idiomas).
-        const BANCOS_EN = {
-            eucariotos: "Eukaryotes", minhocas: "Earthworms", formigas: "Ants", isopodes: "Isopods",
-            miriapodes: "Myriapods", cupins: "Termites", platelmintos: "Flatworms"
+        // Nome do banco no site, igual em PT e EN: latim para táxons, inglês para
+        // conjuntos (a pedido do orientador). Espelha NOMES_EXIBICAO de src/bancos.py.
+        const NOMES_BANCO = {
+            refseqsoil: "RefSeqSoil", eucariotos: "Eukaryotes", procariotos: "Prokaryotes",
+            fungi: "Fungi", protozoa: "Protozoa", minhocas: "Earthworms", formigas: "Formicidae",
+            cupins: "Isoptera", isopodes: "Isopoda", miriapodes: "Myriapoda",
+            platelmintos: "Platyhelminthes", sar: "SAR"
         };
         function bancoExibido(db) {
             if (!db) return t('js.banco');
-            if (idiomaAtual === "en" && BANCOS_EN[db.toLowerCase()]) return BANCOS_EN[db.toLowerCase()];
-            return db.charAt(0).toUpperCase() + db.slice(1);
+            return NOMES_BANCO[db.toLowerCase()] || (db.charAt(0).toUpperCase() + db.slice(1));
         }
 
         function aplicarIdioma(lang) {

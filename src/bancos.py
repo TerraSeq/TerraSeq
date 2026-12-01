@@ -82,6 +82,26 @@ VALORES_ANTIGOS_FALLBACK = {
 
 Banco = namedtuple("Banco", ["nome", "grupos", "caminho_blast", "total_genomas"])
 
+# Nome que o SITE mostra para cada banco (vitrine e relatório), igual em PT e EN:
+# o nome científico em latim quando o banco é um táxon (Formicidae, Isoptera...)
+# e o nome em inglês quando é um conjunto (Eukaryotes, Prokaryotes...), a pedido
+# do orientador. Banco fora desta lista aparece com a inicial maiúscula.
+# Os mesmos nomes estão em docs/template.html (NOMES_BANCO): mude nos dois.
+NOMES_EXIBICAO = {
+    "refseqsoil": "RefSeqSoil",
+    "eucariotos": "Eukaryotes",
+    "procariotos": "Prokaryotes",
+    "fungi": "Fungi",
+    "protozoa": "Protozoa",
+    "minhocas": "Earthworms",
+    "formigas": "Formicidae",
+    "cupins": "Isoptera",
+    "isopodes": "Isopoda",
+    "miriapodes": "Myriapoda",
+    "platelmintos": "Platyhelminthes",
+    "sar": "SAR",
+}
+
 
 def diretorio_blast():
     return os.environ.get("DIRETORIO_BLAST", DIRETORIO_BLAST_PADRAO)
@@ -131,3 +151,13 @@ def resolver(nome, diretorio=None):
     caminho = " ".join(os.path.join(diretorio, g) for g in grupos)
     total = sum(genomas_do_grupo(g) for g in grupos)
     return Banco(nome, grupos, caminho, total)
+
+
+def nome_exibicao(nome):
+    """Nome do banco para o site: 'formigas' -> 'Formicidae', 'eucariotos' -> 'Eukaryotes',
+    'nematoda' -> 'Nematoda'. Aceita o nome em qualquer caixa."""
+    nome = str(nome or "").strip()
+    chave = nome.lower()
+    if chave in NOMES_EXIBICAO:
+        return NOMES_EXIBICAO[chave]
+    return nome[:1].upper() + nome[1:]

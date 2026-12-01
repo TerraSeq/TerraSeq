@@ -60,6 +60,19 @@ class TestBancos(unittest.TestCase):
         self.assertEqual(bancos.genomas_do_grupo("ascomycota"), 0)
         self.assertEqual(bancos.resolver("procariotos", self.dir).total_genomas, 22800)
 
+    def test_nome_exibicao(self):
+        # Latim para táxons, inglês para conjuntos, em qualquer caixa (pedido do orientador).
+        self.assertEqual(bancos.nome_exibicao("formigas"), "Formicidae")
+        self.assertEqual(bancos.nome_exibicao("Formigas"), "Formicidae")
+        self.assertEqual(bancos.nome_exibicao("eucariotos"), "Eukaryotes")
+        self.assertEqual(bancos.nome_exibicao("procariotos"), "Prokaryotes")
+        self.assertEqual(bancos.nome_exibicao("minhocas"), "Earthworms")
+        self.assertEqual(bancos.nome_exibicao("nematoda"), "Nematoda")
+        self.assertEqual(bancos.nome_exibicao("Fungi"), "Fungi")
+        # todo banco do formulário tem nome sem letra minúscula no começo
+        for nome in bancos.nomes():
+            self.assertTrue(bancos.nome_exibicao(nome)[0].isupper(), nome)
+
     def test_banco_desconhecido(self):
         self.assertIsNone(bancos.resolver("nao_existe", self.dir))
         self.assertNotIn("nao_existe", bancos.nomes())
