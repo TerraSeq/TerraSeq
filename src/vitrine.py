@@ -23,31 +23,12 @@ import sys
 import tempfile
 from datetime import datetime
 
+import bancos
+
 RAIZ_PROJETO = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 CAMINHO_VITRINE = os.path.join(RAIZ_PROJETO, "docs", "dados", "vitrine.json")
 # Caminho relativo à raiz do projeto, para o "git add" da publicação.
 CAMINHO_VITRINE_GIT = "docs/dados/vitrine.json"
-
-# Normaliza a capitalização do nome do banco exibido na tabela do site -- o
-# requerente digita esse campo livremente (Google Forms/GitHub Issues), então
-# "RefSeq"/"refseq" ou "Mistura_teste"/"mistura_teste" viravam entradas
-# diferentes no filtro por banco da tabela. Bancos ainda não mapeados aqui
-# continuam exibidos exatamente como o requerente digitou.
-MAPA_BANCO_CANONICO = {
-    "acari": "Acari",
-    "banco_solo_unificado": "Banco_Solo_Unificado",
-    "eucariotos": "eucariotos",
-    "procariotos": "procariotos",
-    "formigas": "Formigas",
-    "fungi": "Fungi",
-    "isoptera": "Isoptera",
-    "minhocas": "Minhocas",
-    "mistura_teste": "Mistura_teste",
-    "protozoa": "Protozoa",
-    "refseq": "RefSeq",
-    "refseqsoil": "RefSeqSoil",
-}
-
 
 def montar_entrada(req, req_id, resultado_json=None, data=None):
     """Entrada da vitrine para uma análise.
@@ -68,7 +49,8 @@ def montar_entrada(req, req_id, resultado_json=None, data=None):
         "id": req_id,
         "nome_par": nome_par,
         "alvo": alvo,
-        "banco": MAPA_BANCO_CANONICO.get(banco_bruto.lower(), banco_bruto),
+        # Nome em latim/inglês, igual nos dois idiomas (bancos.nome_exibicao).
+        "banco": bancos.nome_exibicao(banco_bruto),
         "forward": str(req.get("Primer forward", "")).strip().upper(),
         "reverse": str(req.get("Primer reverse", "")).strip().upper(),
         "amplicon_bp": max(amplicon, 0),
