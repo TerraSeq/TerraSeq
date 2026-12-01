@@ -338,6 +338,12 @@ footer {
     object-position: center;
 }
 
+/* Foto que já vem recortada em círculo (fundo branco nos cantos): amplia até
+   o círculo cobrir o cartão inteiro e os cantos brancos ficarem de fora. */
+.equipe-foto-container img.foto-circular {
+    transform: scale(1.45);
+}
+
 .no-photo {
     display: flex;
     flex-direction: column;
