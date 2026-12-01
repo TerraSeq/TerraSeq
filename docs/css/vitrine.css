@@ -342,6 +342,9 @@ footer {
    onde o corte diagonal pega menos) e corta mais embaixo, no peito. */
 .equipe-foto-container img.foto-topo {
     object-position: center top;
+    /* zoom leve a partir do canto esquerdo: o rosto anda um pouco para a direita */
+    transform: scale(1.12);
+    transform-origin: left top;
 }
 
 .no-photo {
