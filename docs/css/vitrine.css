@@ -344,13 +344,6 @@ footer {
     transform: scale(1.45);
 }
 
-/* Rosto no meio da foto: o corte diagonal do cartão pegava o lado esquerdo
-   dele. Amplia a partir da borda esquerda, o que empurra o rosto para a direita. */
-.equipe-foto-container img.foto-deslocada {
-    transform: scale(1.3);
-    transform-origin: left 25%;
-}
-
 .no-photo {
     display: flex;
     flex-direction: column;
